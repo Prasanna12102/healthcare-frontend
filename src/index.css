@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 220 20% 16%;
+    --primary-foreground: 40 50% 96%;
+
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 220 20% 16%;
+
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 36 85% 57%;
+    --accent-foreground: 36 90% 12%;
+
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 50% 42%;
+    --success-foreground: 152 50% 98%;
+
+    --warning: 36 85% 57%;
+    --warning-foreground: 36 90% 12%;
+
+    --info: 210 80% 55%;
+    --info-foreground: 210 80% 98%;
+
+    --border: 220 16% 90%;
+    --input: 220 16% 90%;
+    --ring: 36 85% 57%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 20% 12%;
+    --sidebar-foreground: 220 10% 70%;
+    --sidebar-primary: 36 85% 57%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 18% 18%;
+    --sidebar-accent-foreground: 220 10% 85%;
+    --sidebar-border: 220 18% 20%;
+    --sidebar-ring: 36 85% 57%;
+    --sidebar-muted: 220 15% 40%;
+
+    --chart-1: 36 85% 57%;
+    --chart-2: 152 50% 42%;
+    --chart-3: 210 80% 55%;
+    --chart-4: 0 72% 56%;
+    --chart-5: 280 60% 55%;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  .dark {
+    --background: 220 22% 8%;
+    --foreground: 220 10% 92%;
+
+    --card: 220 22% 12%;
+    --card-foreground: 220 10% 92%;
+
+    --popover: 220 22% 12%;
+    --popover-foreground: 220 10% 92%;
+
+    --primary: 40 50% 96%;
+    --primary-foreground: 220 20% 12%;
+
+    --secondary: 220 18% 18%;
+    --secondary-foreground: 220 10% 85%;
+
+    --muted: 220 18% 16%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 36 85% 57%;
+    --accent-foreground: 36 90% 12%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 50% 42%;
+    --success-foreground: 152 50% 98%;
+
+    --border: 220 18% 20%;
+    --input: 220 18% 20%;
+    --ring: 36 85% 57%;
+
+    --sidebar-background: 220 25% 6%;
+    --sidebar-foreground: 220 10% 70%;
+    --sidebar-primary: 36 85% 57%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 22% 14%;
+    --sidebar-accent-foreground: 220 10% 85%;
+    --sidebar-border: 220 22% 14%;
+    --sidebar-ring: 36 85% 57%;
+    --sidebar-muted: 220 15% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 shadow-sm;
+  }
+
+  .stat-gradient {
+    background: linear-gradient(135deg, hsl(var(--accent) / 0.08), hsl(var(--accent) / 0.02));
+  }
+
+  .sidebar-glow {
+    box-shadow: 0 0 60px -15px hsl(var(--accent) / 0.15);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--accent)), hsl(36 90% 68%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.5s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  .animate-slide-right {
+    animation: slideRight 0.4s ease-out forwards;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.35);
+}
